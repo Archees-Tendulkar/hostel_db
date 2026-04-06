@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System - Archees Tendulkar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="topbar">
+        <h1>Hostel Management System</h1>
+    </div>
+
+    <div class="nav">
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('students')">Students</button>
+        <button onclick="showSection('hostels')">Hostels</button>
+        <button onclick="showSection('rooms')">Rooms</button>
+        <button onclick="showSection('allocations')">Allocations</button>
+        <button onclick="showSection('payments')">Payments</button>
+        <button onclick="showSection('complaints')">Complaints</button>
+    </div>
+
+    <div class="container">
+
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div class="cards">
+                <div class="card"><h3>Total Students</h3><p id="dashStudents">0</p></div>
+                <div class="card"><h3>Total Hostels</h3><p id="dashHostels">0</p></div>
+                <div class="card"><h3>Total Rooms</h3><p id="dashRooms">0</p></div>
+                <div class="card"><h3>Active Allocations</h3><p id="dashAllocations">0</p></div>
+                <div class="card"><h3>Pending Complaints</h3><p id="dashComplaints">0</p></div>
+            </div>
+        </section>
+
+        <section id="students" class="section">
+            <h2>Student Management</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <input type="hidden" id="student_id">
+                    <label>Name</label>
+                    <input type="text" id="student_name">
+                    <label>Gender</label>
+                    <select id="student_gender">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <label>Department</label>
+                    <input type="text" id="student_department">
+                    <label>Year</label>
+                    <select id="student_year">
+                        <option value="">Select</option>
+                        <option value="1">First Year</option>
+                        <option value="2">Second Year</option>
+                        <option value="3">Third Year</option>
+                        <option value="4">Fourth Year</option>
+                    </select>
+                    <label>Phone</label>
+                    <input type="text" id="student_phone" maxlength="10">
+                    <div class="btn-row">
+                        <button onclick="saveStudent()">Save Student</button>
+                        <button onclick="clearStudentForm()" class="secondary" type="button">Clear</button>
+                    </div>
+                    <input type="text" id="student_search" placeholder="Search by name / department / phone">
+                    <button onclick="loadStudents()" type="button">Search</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Name</th><th>Gender</th><th>Department</th><th>Year</th><th>Phone</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="hostels" class="section">
+            <h2>Hostel Management</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <label>Hostel Name</label>
+                    <input type="text" id="hostel_name">
+                    <label>Hostel Type</label>
+                    <select id="hostel_type">
+                        <option value="">Select</option>
+                        <option value="Boys">Boys</option>
+                        <option value="Girls">Girls</option>
+                    </select>
+                    <label>Location</label>
+                    <input type="text" id="hostel_location">
+                    <button onclick="addHostel()" type="button">Add Hostel</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Name</th><th>Type</th><th>Location</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="rooms" class="section">
+            <h2>Room Management</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <label>Room Number</label>
+                    <input type="text" id="room_number">
+                    <label>Capacity</label>
+                    <input type="number" id="room_capacity">
+                    <label>Floor</label>
+                    <input type="number" id="room_floor">
+                    <label>Hostel</label>
+                    <select id="room_hostel"></select>
+                    <button onclick="addRoom()" type="button">Add Room</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Room</th><th>Hostel</th><th>Type</th><th>Floor</th><th>Capacity</th><th>Occupied</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="allocations" class="section">
+            <h2>Room Allocation</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <label>Student</label>
+                    <select id="allocation_student"></select>
+                    <label>Room</label>
+                    <select id="allocation_room"></select>
+                    <label>Allocation Date</label>
+                    <input type="date" id="allocation_date">
+                    <label>Academic Year</label>
+                    <input type="text" id="allocation_academic_year" placeholder="2025-26">
+                    <button onclick="addAllocation()" type="button">Allocate Room</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Student</th><th>Hostel</th><th>Room</th><th>Date</th><th>Status</th><th>Checkout</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allocationsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="payments" class="section">
+            <h2>Payment Management</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <label>Student</label>
+                    <select id="payment_student"></select>
+                    <label>Amount</label>
+                    <input type="number" id="payment_amount">
+                    <label>Payment Date</label>
+                    <input type="date" id="payment_date">
+                    <label>Payment Mode</label>
+                    <select id="payment_mode">
+                        <option value="">Select</option>
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Card</option>
+                        <option value="Net Banking">Net Banking</option>
+                    </select>
+                    <label>Payment Type</label>
+                    <input type="text" id="payment_type" placeholder="Hostel Fee / Deposit">
+                    <button onclick="addPayment()" type="button">Add Payment</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Student</th><th>Amount</th><th>Date</th><th>Mode</th><th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="complaints" class="section">
+            <h2>Complaint Management</h2>
+            <div class="grid">
+                <div class="form-card">
+                    <label>Student</label>
+                    <select id="complaint_student"></select>
+                    <label>Room</label>
+                    <select id="complaint_room"></select>
+                    <label>Complaint Date</label>
+                    <input type="date" id="complaint_date">
+                    <label>Complaint Type</label>
+                    <input type="text" id="complaint_type" placeholder="Fan / Water / Electricity">
+                    <label>Description</label>
+                    <textarea id="complaint_description"></textarea>
+                    <button onclick="addComplaint()" type="button">Add Complaint</button>
+                </div>
+
+                <div class="table-card">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Student</th><th>Room</th><th>Type</th><th>Status</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaintsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <p id="message"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
